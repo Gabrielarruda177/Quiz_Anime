@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="particles"></div>
+
+  <!-- HOME -->
+  <div id="home" class="screen active">
+    <div class="home-logo"><span>ANIME</span><span>QUIZ</span></div>
+    <p class="home-subtitle">Teste seu conhecimento</p>
+    <div class="divider"></div>
+    <div class="home-cards">
+      <div class="anime-card jjk" onclick="window.location.href='jjk-quiz.html'">
+        <div class="card-glow"></div>
+        <div class="card-symbol">呪</div>
+        <div class="card-title">Jujutsu Kaisen</div>
+        <div class="card-subtitle">Técnicas Amaldiçoadas</div>
+        <div class="card-badge">10 Perguntas</div>
+      </div>
+      <div class="anime-card ds" onclick="window.location.href='ds-quiz.html'">
+        <div class="card-glow"></div>
+        <div class="card-symbol">鬼</div>
+        <div class="card-title">Demon Slayer</div>
+        <div class="card-subtitle">Kimetsu no Yaiba</div>
+        <div class="card-badge">10 Perguntas</div>
+      </div>
+    </div>
+    <div class="home-nav">
+      <button class="btn-hist" onclick="showHistory()">📜 Histórico</button>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="history" class="screen">
+    <div class="hist-header">
+      <div class="hist-title">📜 Histórico</div>
+      <div class="hist-actions">
+        <button class="btn-clear" onclick="clearHistory()">Limpar tudo</button>
+        <button class="btn-back" style="margin:0" onclick="goHome()">← Voltar</button>
+      </div>
+    </div>
+    <div id="histContent" style="width:100%;max-width:700px;"></div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

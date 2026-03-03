@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jujutsu Kaisen Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="particles"></div>
+
+  <!-- SELECTION -->
+  <div id="selection" class="screen active">
+    <div class="selection-title">Registrar Lutador</div>
+    <p class="selection-sub">Quem ousará enfrentar o quiz?</p>
+    <div class="form-group">
+      <label class="form-label">Seu Nome</label>
+      <input type="text" id="playerName" class="form-input" placeholder="Digite seu nome de feiticeiro..." maxlength="30">
+    </div>
+    <button class="btn-start jjk-btn" id="btnStart" disabled onclick="startQuiz()">呪 Iniciar Quiz</button>
+    <button class="btn-back" onclick="goHome()">← Voltar</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="screen jjk-theme">
+    <div class="quiz-header">
+      <div class="quiz-top">
+        <span class="quiz-anime-label" id="quizAnimeLabel">⚡ Jujutsu Kaisen</span>
+        <span class="quiz-score-label" id="quizScoreLabel">⚡ 0 pts</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:10%"></div></div>
+      <div class="question-counter" id="questionCounter">Pergunta 1 de 10</div>
+    </div>
+    <div class="question-box">
+      <div class="question-number" id="questionNumber">PERGUNTA 01</div>
+      <div class="question-text" id="questionText"></div>
+    </div>
+    <div class="answers-grid" id="answersGrid"></div>
+    <button class="btn-next jjk-theme" id="btnNext" onclick="nextQuestion()">Próxima →</button>
+  </div>
+
+  <!-- REVIEW / GABARITO -->
+  <div id="review" class="screen jjk-theme">
+    <div class="review-header">
+      <div class="review-title" id="reviewTitle">📋 Gabarito</div>
+      <div class="review-sub" id="reviewSub"></div>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding-bottom:40px;">
+      <button class="btn-action primary" id="reviewRetryBtn" onclick="retryQuiz()">Tentar Novamente</button>
+      <button class="btn-action secondary" onclick="goHome()">🏠 Início</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="screen jjk-theme">
+    <div class="result-icon" id="resultIcon"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-name" id="resultName"></div>
+    <div class="score-circle">
+      <div class="score-number" id="scoreNumber">0</div>
+      <div class="score-total">de 10</div>
+    </div>
+    <div class="rank-label" id="rankLabel"></div>
+    <div class="rank-desc" id="rankDesc"></div>
+    <div class="result-actions">
+      <button class="btn-action primary" id="btnRetry" onclick="retryQuiz()">Tentar Novamente</button>
+      <button class="btn-action gold-btn" onclick="showReview()">📋 Ver Gabarito</button>
+      <button class="btn-action secondary" onclick="goHome()">🏠 Início</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Override state for JJK specific
+    state.anime = 'jjk';
+    
+    function goHome() {
+      window.location.href = 'index.html';
+    }
+    
+    function startQuiz() {
+      state.player = document.getElementById('playerName').value.trim();
+      if (!state.player) {
+        alert('Por favor, digite seu nome!');
+        return;
+      }
+      state.current = 0;
+      state.score = 0;
+      state.answered = false;
+      state.userAnswers = [];
+      state.shuffledOpts = [];
+      state.questions = [...QUESTIONS.jjk].sort(()=>Math.random()-.5);
+      
+      const quizEl = document.getElementById('quiz');
+      quizEl.className = 'screen jjk-theme';
+      showScreen('quiz');
+      renderQuestion();
+    }
+    
+    function updateStartBtn() {
+      const name = document.getElementById('playerName').value.trim();
+      const btn = document.getElementById('btnStart');
+      if (name) {
+        btn.disabled = false;
+      } else {
+        btn.disabled = true;
+      }
+    }
+    
+    document.getElementById('playerName').addEventListener('input', updateStartBtn);
+  </script>
+</body>
+</html>
+
